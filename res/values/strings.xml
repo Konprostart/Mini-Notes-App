@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mini Notes</string>
+    <string name="app_subtitle">Lokalne bilješke, bez oblaka</string>
+    <string name="add_note">Nova bilješka</string>
+    <string name="new_note_title">Nova bilješka</string>
+    <string name="title_hint">Naslov</string>
+    <string name="body_hint">Napišite bilješku…</string>
+    <string name="save">Sačuvaj</string>
+    <string name="cancel">Otkaži</string>
+    <string name="delete">Izbriši</string>
+    <string name="note_deleted">Bilješka izbrisana</string>
+    <string name="empty_title">Još nema bilješki</string>
+    <string name="empty_body">Dodajte svoju prvu bilješku i ona će ostati sačuvana na ovom uređaju.</string>
+    <string name="empty_note_error">Bilješka ne može biti prazna</string>
+    <string name="untitled">Bez naslova</string>
+    <string name="note_count_one">%d bilješka</string>
+    <string name="note_count_many">%d bilješke</string>
+    <string name="note_count_empty">Nema bilješki</string>
+    <string name="just_now">upravo sad</string>
+    <string name="minutes_ago">prije %d min</string>
+    <string name="hours_ago">prije %d h</string>
+    <string name="days_ago">prije %d d</string>
+    <string name="cd_add">Dodaj bilješku</string>
+    <string name="cd_delete">Izbriši bilješku</string>
+    <string name="cd_icon">Ikona aplikacije</string>
+</resources>

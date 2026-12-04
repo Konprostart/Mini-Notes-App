@@ -1,0 +1,17 @@
+# Build output
+build/
+*.apk
+*.aab
+*.dex
+*.class
+
+# Local SDK / tooling
+.harness/
+local.properties
+.gradle/
+.idea/
+*.iml
+
+# OS noise
+.DS_Store
+Thumbs.db

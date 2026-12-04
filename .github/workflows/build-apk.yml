@@ -24,21 +24,32 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK tools
-        uses: android-actions/setup-android@v3
-
-      - name: Install build tools
-        run: |
-          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
-
-      - name: Build APK (aapt2 + javac + d8 + apksigner)
+      - name: Locate Android SDK
+        id: sdk
         run: |
           set -eu
-          ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
-          BT="$ANDROID_HOME/build-tools/35.0.0"
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          if [ -z "$SDK" ] || [ ! -d "$SDK" ]; then
+            SDK=$(dirname "$(dirname "$(command -v sdkmanager)")")/..
+          fi
+          SDK=$(cd "$SDK" && pwd)
+          if [ -z "$(ls -A "$SDK/platforms/android-35" 2>/dev/null || true)" ]; then
+            yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+            "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35"
+          fi
+          echo "dir=$SDK" >> "$GITHUB_OUTPUT"
+          test -f "$SDK/platforms/android-35/android.jar"
+
+      - name: Build APK (aapt2 + javac + d8 + apksigner)
+        env:
+          ANDROID_SDK: ${{ steps.sdk.outputs.dir }}
+        run: |
+          set -eu
+          ANDROID_JAR="$ANDROID_SDK/platforms/android-35/android.jar"
+          BT=$(ls -d "$ANDROID_SDK"/build-tools/* | sort -V | tail -n 1)
           export PATH="$BT:$PATH"
 
-          test -f "$ANDROID_JAR"
+          test -f "$ANDROID_JAR" || { echo "android.jar missing"; exit 1; }
           aapt2 version
           d8 --version
 
@@ -78,9 +89,12 @@ jobs:
           apksigner verify --verbose out/MiniNotes.apk
 
       - name: Show APK info
+        env:
+          ANDROID_SDK: ${{ steps.sdk.outputs.dir }}
         run: |
           ls -lh out/MiniNotes.apk
-          "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging out/MiniNotes.apk | head -5
+          BT=$(ls -d "$ANDROID_SDK"/build-tools/* | sort -V | tail -n 1)
+          "$BT/aapt2" dump badging out/MiniNotes.apk | head -5
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
